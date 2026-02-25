@@ -1,0 +1,2514 @@
+/* Add this at the top */
+@import "leaflet/dist/leaflet.css";
+
+/* ============================= */
+/* ✅ GLOBAL STYLES (SHARED)     */
+/* ============================= */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #1a1a1a;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ✅ Navbar (Applies to All Pages) */
+.navbar {
+  background-color: #d32f2f;
+  width: 100%;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.nav-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  margin-left: 20px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin-right: 20px;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: yellow;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.logout-btn:hover {
+  color: yellow;
+}
+
+/* ✅ Footer (Applies to All Pages) */
+.footer {
+  width: 100%;
+  padding: 10px;
+  background-color: #333;
+  color: gray;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  left: 0;
+  margin-top: auto; /* Push footer to the bottom of the page */
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures the body takes at least the full viewport height */
+}
+
+.main-content {
+  flex-grow: 1; /* Allow the main content to grow and fill available space */
+}
+
+/* ============================= */
+/* ✅ HOMEPAGE STYLES            */
+/* ============================= */
+.homepage-container {
+  text-align: center;
+  padding-top: 120px; /* ✅ Prevent overlap with navbar */
+  color: rgba(0, 0, 0, 0.4);
+  
+}
+
+/* ✅ Hero Section */
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 0px; /* ✅ Remove extra space above */
+  padding-top: 20px; /* ✅ Ensure text appears properly */
+}
+
+/* ✅ Ensure Welcome Text is Visible */
+.hero-title {
+  font-size: 36px;
+  font-weight: bold;
+  color: rgb(255, 255, 255);
+  margin-top: 10px; /* ✅ Prevent overlapping with navbar */
+  z-index: 1; /* ✅ Make sure it's above other elements */
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: gray;
+  margin-top: 5px;
+}
+
+/* ✅ Feature Buttons */
+.button-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.feature-btn {
+  background-color: #ffcc00;
+  color: black;
+  font-size: 18px;
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  transition: background 0.3s;
+}
+
+.feature-btn:hover {
+  background-color: #e6b800;
+}
+
+
+/* ============================= */
+/* ✅ LOGIN / SIGNUP PAGE STYLES */
+/* ============================= */
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  position: relative;
+  color: rgba(0, 0, 0, 0.4);
+  background-color: #383434;
+}
+
+/* ✅ Floating Title (Now Visible & Properly Positioned) */
+.website-title {
+  font-size: 64px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.4); /* ✅ Lightened color but made it visible */
+  text-shadow: 3px 3px 6px rgba(255, 255, 255, 0.3);
+  position: absolute;
+  top: 3%; /* ✅ Adjusted to appear at the upper part */
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 0; /* ✅ Ensures it is visible, but still behind forms */
+  animation: float 3s ease-in-out infinite;
+}
+
+
+
+/* ✅ Floating Animation */
+@keyframes float {
+  0% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-15px); }
+  100% { transform: translateX(-50%) translateY(0px); }
+}
+
+/* ✅ Centered Button & Form Container */
+.center-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1; /* ✅ Ensures form appears in front */
+}
+
+/* ✅ Beautiful Authentication Form */
+.auth-form {
+  background-color: #222;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.15);
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #f39c12;
+}
+
+/* ✅ Styled Input Fields */
+.auth-form input,
+.auth-form select {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: 1px solid #ffcc00;
+  border-radius: 8px;
+  background-color: #333;
+  color: rgb(255, 255, 255);
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #302109;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+
+
+/* ✅ Ensures buttons stay side-by-side */
+.button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* ✅ Adds space between buttons */
+  margin-bottom: 20px;
+}
+
+
+/* ✅ Beautiful "Sign Up" and "Login" Buttons */
+.button {
+  padding: 14px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background-color: #f39c12;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 180px; /* ✅ Ensures both buttons have equal width */
+  text-align: center;
+  white-space: nowrap; /* ✅ Prevents text from breaking */
+}
+
+.button:hover {
+  background-color: #e67e22;
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+
+/* ✅ Styled Authentication Buttons */
+.auth-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.auth-form button:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+/* ✅ Switch Between Signup/Login */
+.auth-form p {
+  cursor: pointer;
+  color: #ffcc00;
+  font-size: 14px;
+  margin-top: 12px;
+  transition: color 0.3s;
+}
+
+.auth-form p:hover {
+  color: #f39c12;
+  text-decoration: underline;
+}
+
+
+
+/* ============================= */
+/* ✅ PROFILE PAGE STYLES        */
+/* ============================= */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* ✅ Profile Content Box */
+.profile-content {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 50%;
+  margin-top: 30px;
+  text-align: left;
+}
+
+/* Profile Picture (Circular) */
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures the image covers the circle without stretching */
+}
+
+
+/* ✅ Beautiful Edit Profile Button */
+.edit-btn {
+  background-color: #008CBA;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.edit-btn:hover {
+  background-color: #005f87;
+  transform: scale(1.05);
+}
+/* ✅ Beautiful & Centered Edit Profile Form */
+.edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background-color: #222; /* ✅ Matches profile card */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.15);
+  width: 80%; /* ✅ Keeps it centered */
+  max-width: 500px; /* ✅ Prevents too much stretching */
+  margin: 20px auto; /* ✅ Ensures proper centering */
+}
+
+/* ✅ Styled Input Fields */
+.edit-profile-form input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ffcc00; /* ✅ Adds a subtle border */
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.edit-profile-form input:focus {
+  border-color: #f39c12;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ✅ File Upload Styling */
+.file-upload {
+  width: 100%;
+  padding: 10px;
+  background-color: #444;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ✅ Beautiful Save Button */
+.save-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* ✅ Styled Cancel Button */
+.cancel-btn {
+  background-color: #d32f2f;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.cancel-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+/* ✅ Beautiful Discussion Forum Button */
+.discussion-btn {
+  background-color: #ffcc00; /* Yellow theme for visibility */
+  color: black;
+  padding: 14px 24px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.3s, transform 0.2s;
+  display: inline-block;
+  margin-top: 15px;
+  text-decoration: none;
+}
+
+.discussion-btn:hover {
+  background-color: #e6b800;
+  transform: scale(1.05);
+}
+
+
+/* ✅ Beautiful FAQ & Support Buttons */
+.faq-btn, .support-btn {
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.faq-btn {
+  background-color: yellow;
+  color: black;
+}
+
+.support-btn {
+  background-color: red;
+  color: white;
+}
+
+.faq-btn:hover {
+  background-color: gold;
+}
+
+.support-btn:hover {
+  background-color: darkred;
+}
+/* ✅ Beautiful Edit Preferences Button */
+.edit-preferences-btn {
+  background-color: #ff8800;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 10px;
+}
+
+.edit-preferences-btn:hover {
+  background-color: #e67300;
+  transform: scale(1.05);
+}
+/* ✅ Edit Preferences Form Styling */
+.edit-preferences-form {
+  background-color: #222;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 16px;
+}
+
+/* ✅ Input, Select Styling */
+.edit-preferences-form select,
+.edit-preferences-form input {
+  width: 95%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  border: 1px solid #ffcc00;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.edit-preferences-form select:focus,
+.edit-preferences-form input:focus {
+  border-color: #f39c12;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ✅ Save and Cancel Buttons */
+.save-preferences-btn, .cancel-preferences-btn {
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+}
+
+.save-preferences-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.save-preferences-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+.cancel-preferences-btn {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.cancel-preferences-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+/* ============================= */
+/* ✅ NOTIFICATIONS PAGE STYLES  */
+/* ============================= */
+.notifications-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* ✅ User Profile Notifications Box */
+.user-notifications-box {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 50%;
+  margin: 20px 0;
+  text-align: center;
+}
+
+/* ✅ General Notifications List */
+.notifications-list {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 50%;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* ✅ Individual Notification Item */
+.notification-item {
+  background-color: #333;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  box-shadow: 0px 3px 6px rgba(255, 255, 255, 0.1);
+}
+/* ✅ Notification Item: Display as Flex to Move Delete Button to Right */
+.notification-item {
+  display: flex;
+  justify-content: space-between; /* Pushes delete button to the right */
+  align-items: center;
+  background-color: #222;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  margin-bottom: 10px;
+}
+
+/* ✅ Delete Button: Positioned at the Right */
+.delete-btn {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  font-size: 16px;
+  transition: color 0.3s ease;
+  margin-left: auto; /* ✅ Pushes it to the right */
+}
+
+.delete-btn:hover {
+  color: darkred;
+}
+
+.notification-link {
+  position: relative;
+}
+
+.notification-badge {
+  background: rgb(3, 87, 14);
+  color: white;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 50%;
+  position: absolute;
+  top: -5px;
+  right: -10px;
+}
+/* ============================= */
+/* ✅ FAQ PAGE STYLES            */
+/* ============================= */
+.faq-container {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  padding: 40px;
+  background-color: #222;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.15);
+  margin-top: 100px;
+}
+
+.faq-container h2 {
+  font-size: 28px;
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.faq-container p {
+  font-size: 16px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.faq-list {
+  margin-top: 20px;
+}
+
+.faq-item {
+  background-color: #333;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.1);
+  text-align: left;
+  transition: all 0.3s ease-in-out;
+}
+
+.faq-item:hover {
+  transform: scale(1.02);
+}
+
+.faq-question {
+  background: none;
+  border: none;
+  color: #ffcc00;
+  font-size: 18px;
+  font-weight: bold;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.faq-question span {
+  font-size: 20px;
+}
+
+.faq-answer {
+  color: white;
+  padding: 10px;
+  font-size: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 5px;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s ease-in-out;
+}
+
+.back-button:hover {
+  background-color: #e6b800;
+}
+
+/* ============================= */
+/* ✅ SUPPORT PAGE STYLES        */
+/* ============================= */
+.support-container {
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+  padding: 40px;
+  background-color: #222;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.15);
+  margin-top: 100px;
+}
+
+.support-container h1 {
+  font-size: 28px;
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.support-container p {
+  font-size: 16px;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.support-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-info {
+  background-color: #333;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.contact-item .icon {
+  font-size: 24px;
+  color: #ffcc00;
+}
+
+.contact-item h3 {
+  color: #ffcc00;
+  margin: 0;
+}
+
+.contact-item p {
+  color: white;
+  margin: 5px 0;
+}
+
+.contact-form {
+  background-color: #333;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+.contact-form h2 {
+  color: #ffcc00;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 10px;
+  background-color: #444;
+  color: white;
+  font-size: 16px;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.submit-btn {
+  background-color: #008CBA;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+}
+
+.submit-btn:hover {
+  background-color: #005f87;
+  transform: scale(1.05);
+}
+
+.success-message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+/* ✅ Back to Profile Button */
+.back-to-profile {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 20px;
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s ease-in-out;
+}
+
+.back-btn:hover {
+  background-color: #e6b800;
+}
+/* ============================= */
+/* ✅ DISCUSSION FORUM STYLES    */
+/* ============================= */
+
+.discussion-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* ✅ Create Post Box */
+.create-post-box {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 50%;
+  text-align: left;
+  margin-bottom: 20px;
+  margin-top: 100px; /* ✅ Added margin to push it down */
+}
+
+.create-post-box input,
+.create-post-box textarea {
+  width: 95%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  border: 1px solid #ffcc00;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.create-post-box input:focus,
+.create-post-box textarea:focus {
+  border-color: #f39c12;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+.post-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 50%;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.post-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* ✅ Posts Section */
+.posts-container {
+  width: 60%;
+  background-color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.15);
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* ✅ Individual Post Box */
+.post-item {
+  background-color: #333;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: transform 0.2s ease-in-out;
+}
+
+.post-item:hover {
+  transform: translateY(-3px);
+}
+
+/* ✅ Post Header (Profile + Username + Timestamp) */
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.post-user-info {
+  display: flex;
+  align-items: center;
+}
+
+.post-profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 10px;
+  border: 2px solid white;
+}
+
+.post-username {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+/* ✅ Post Content */
+.post-content {
+  font-size: 16px;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+/* ✅ Post Actions (Edit, Delete, Comment) */
+.post-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.post-actions button {
+  background-color: transparent;
+  border: none;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.post-actions button:hover {
+  color: #ffcc00;
+}
+
+/* ✅ Comment Section */
+.comment-box {
+  background-color: #222;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0px 4px 6px rgba(255, 255, 255, 0.1);
+}
+
+/* ✅ Comment Input */
+.comment-input {
+  width: 97%;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  border: 1px solid #777;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.comment-input:focus {
+  border-color: #ffcc00;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ✅ Comment Button */
+.comment-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 5px;
+}
+
+.comment-btn:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+/* ✅ Display Comments */
+.comment-list {
+  margin-top: 10px;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+}
+
+.comment-item {
+  background-color: #444;
+  padding: 8px;
+  margin-top: 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ✅ Comment Profile Picture */
+.comment-profile-pic {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+/* ✅ Delete Comment Button */
+.delete-comment-btn {
+  background-color: transparent;
+  border: none;
+  color: red;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.delete-comment-btn:hover {
+  color: darkred;
+}
+/* ✅ Modern Delete Button */
+.comment-delete-btn {
+  background: none;
+  border: none;
+  color: red;
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform 0.2s ease, color 0.2s ease;
+  margin-left: 10px;
+}
+
+.comment-delete-btn:hover {
+  color: darkred;
+  transform: scale(1.1);
+}
+/* ✅ Modern Edit Input */
+.edit-input, .edit-textarea {
+  width: 96.5%;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #333;
+  color: white;
+  border: 1px solid #ffcc00;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.edit-input:focus, .edit-textarea:focus {
+  border-color: #f39c12;
+  box-shadow: 0px 0px 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ✅ Beautiful Save Button */
+.save-edit-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+}
+
+.save-edit-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+/* ============================= */
+/* ✅ Admin SECTION STYLES      */
+/* ============================= */
+.admin-section {
+  background-color: #df2828;
+  border: 2px solid #ff9800;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 30px auto;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(255, 152, 0, 0.2);
+}
+
+.admin-section h3 {
+  color: #f89bf3;
+  margin-bottom: 10px;
+}
+
+.admin-section p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.admin-btn {
+  background-color: #da3fdf;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  margin: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.admin-btn:hover {
+  background-color: #fb8c00;
+}
+
+
+/* ============================= */
+/* ✅ Manage Users PAGE STYLES  */
+/* ============================= */
+.manage-users-container {
+  padding-top: 120px;
+  padding-bottom: 80px;
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  color: white;
+}
+
+.manage-users-box {
+  background-color: #222;
+  color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.1);
+  max-width: 1000px;
+  margin: auto;
+}
+
+.manage-users-box h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #ff4d4d; /* 🔴 red accent title */
+}
+
+/* ✅ Table Styling */
+.users-table {
+  width: 95%;
+  margin: 0 auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  border: 1px solid #444;
+  text-align: center;
+  color: white;
+}
+
+.users-table th {
+  background-color: #2c2c2c;
+  color: #ffcc00;
+}
+
+.user-row:hover {
+  background-color: #2a2a2a;
+}
+
+/* ✅ Profile Pic in Table */
+.user-profile-pic {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ff4d4d;
+  box-shadow: 0 0 6px rgba(255, 77, 77, 0.5);
+}
+
+/* ✅ Action Buttons */
+.view-history-btn,
+.delete-user-btn {
+  padding: 8px 14px;
+  margin: 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.view-history-btn {
+  background-color: #008CBA;
+  color: white;
+}
+
+.view-history-btn:hover {
+  background-color: #005f87;
+  transform: scale(1.05);
+}
+
+.delete-user-btn {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.delete-user-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+
+/* ============================= */
+/* ✅ Modal Styles              */
+/* ============================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.history-modal {
+  background-color: #222;
+  color: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 6px 12px rgba(255, 255, 255, 0.2);
+}
+
+.history-modal h3 {
+  margin-top: 0;
+  color: #ff4d4d; /* 🔴 red highlight */
+  text-align: center;
+}
+
+.history-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.history-list li {
+  background-color: #333;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  border-left: 4px solid #ffcc00;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(255, 204, 0, 0.1);
+}
+
+/* ✅ Close Button */
+.close-modal-btn {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 16px;
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.close-modal-btn:hover {
+  background-color: #e6b800;
+}
+/* ============================= */
+/* ✅ VIEW REQUESTS PAGE STYLES   */
+/* ============================= */
+.manage-requests-container {
+  padding-top: 120px;
+  padding-bottom: 80px;
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  color: white;
+  text-align: center;
+}
+
+.manage-requests-container h2 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+}
+
+.requests-table {
+  width: 80%; /* Center the table */
+  margin: 0 auto; /* Center table horizontally */
+  border-collapse: collapse;
+  margin-top: 2rem;
+  background-color: #222;
+  border-radius: 12px;
+  box-shadow: 0px 6px 12px rgba(255, 255, 255, 0.1);
+}
+
+.requests-table th,
+.requests-table td {
+  padding: 12px;
+  border: 1px solid #444;
+  text-align: center;
+  color: white;
+}
+
+.requests-table th {
+  background-color: #6a1b9a; /* Dark purple */
+  color: white;
+  font-weight: bold;
+}
+
+.requests-table td {
+  background-color: #333;
+}
+
+.requests-table tr:hover {
+  background-color: #444;
+}
+
+.requests-table td button {
+  background-color: #0288d1;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+  margin-right: 8px;
+}
+
+.requests-table td button:hover {
+  background-color: #0277bd;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #e6b800;
+}
+
+/* ============================= */
+/* ✅ Request Details Modal Styling */
+/* ============================= */
+.request-details-modal {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 600px;
+  z-index: 1000;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.3);
+}
+
+.request-details-modal h3 {
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.request-details-modal p {
+  margin: 10px 0;
+}
+
+.request-details-modal img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.request-details-modal button {
+  background-color: #ffcc00;
+  color: black;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 20px;
+}
+
+.request-details-modal button:hover {
+  background-color: #e6b800;
+}
+
+/* ============================= */
+/* ✅ Footer Styling for Consistency */
+/* ============================= */
+.footer {
+  width: 100%;
+  padding: 10px;
+  background-color: #333;
+  color: gray;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+/* ============================= */
+/* ✅ DRIVER PAGE SPECIFIC STYLES */
+/* ============================= */
+
+/* Scoped Driver Page Styles */
+.driver-page-container {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  min-height: 100vh;
+  background-color: #d32f2f; /* Red background, like the other pages */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  width: 80%; /* Adjusted width to make the outer div thinner */
+  max-width: 900px; /* Prevent stretching beyond 900px */
+  margin: 0 auto; /* Center the container */
+  justify-content: center; /* Vertically center the content */
+  border-radius: 10px; /* Optional: Add rounded corners for a polished look */
+}
+
+/* Profile Box Styling */
+.driver-page-container .profile-box {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 90%; /* Reduced width of the profile box */
+  margin-top: 20px; /* Reduced margin for tighter spacing */
+  text-align: left;
+  max-width: 800px; /* Ensures it doesn't stretch too much */
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Adds space between content */
+}
+
+/* Post Ride Button Box */
+.driver-page-container .post-ride-box {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 90%; /* Reduced width of the post-ride box */
+  margin-top: 20px;
+  max-width: 800px; /* Ensures it doesn't stretch too much */
+  display: flex;
+  justify-content: center;
+}
+
+/* Profile Header (Back Button and Title) */
+.driver-page-container .profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  width: 90%; /* Ensure it takes the full width */
+  padding-left: 20px; /* Added padding to the left to align text with the box */
+  padding-right: 20px; /* Added padding to the right to align the back button */
+}
+
+.driver-page-container .profile-heading {
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  margin: 0; /* Remove margin to prevent unwanted space */
+}
+
+.driver-page-container .back-btn {
+  background-color: #ffcc00; /* Yellow background */
+  color: black; /* Black text */
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 12px 24px; /* Padding for a more modern rectangular button */
+  height: 40px; /* Set height to match the profile text height */
+  border-radius: 8px; /* Rounded corners for the button */
+  border: none; /* Remove default border */
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.driver-page-container .back-btn:hover {
+  background-color: #e6b800; /* Darker yellow on hover */
+  transform: scale(1.05); /* Slightly enlarge the button on hover */
+}
+
+.driver-page-container .back-btn:focus {
+  outline: none; /* Remove focus outline */
+}
+
+/* Profile Picture Styling */
+.driver-page-container .profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.driver-page-container .profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Driver Info */
+.driver-page-container .driver-info {
+  margin-left: 20px;
+  color: white;
+}
+
+.driver-page-container .driver-name {
+  font-size: 32px;
+  font-weight: bold;
+  color: #f5a623; /* Yellow color */
+}
+
+/* License Image */
+.driver-page-container .license-image {
+  max-width: 25%;
+  border-radius: 10px;
+  margin-top: 10px;
+  border: 2px solid #f5a623; /* Yellow border */
+  object-fit: cover;
+}
+
+/* Post Ride Button */
+.driver-page-container .post-ride-btn {
+  background-color: #9b59b6; /* Purple background */
+  color: white;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.driver-page-container .post-ride-btn:hover {
+  background-color: #8e44ad; /* Darker purple on hover */
+  transform: scale(1.05);
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 10px;
+  background-color: #333;
+  color: gray;
+  text-align: center;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+.ride-form-box {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  margin: 1rem 0;
+  box-shadow: 0 0 6px rgba(0,0,0,0.1);
+}
+
+.ride-form .form-input {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid #ccc;
+}
+
+/* Container for the search bar and table */
+.search-bar-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.search-bar {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  width: 200px;
+  background-color: #ffffff; /* Set a white background for input fields */
+  color: #333; /* Set dark text color for better contrast */
+}
+
+.ride-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #ffffff; /* Keep the table background white */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for the table */
+}
+
+.ride-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  background-color: #f9f9f9;
+}
+
+.ride-table th, .ride-table td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+  color: #333; /* Set dark text color for the table */
+}
+
+.ride-table th {
+  background-color: #4CAF50; /* Green background for header */
+  color: white; /* White text for header */
+}
+
+.ride-table td {
+  font-size: 14px;
+}
+
+.ride-table button {
+  padding: 5px 10px;
+  background-color: #4CAF50; /* Green background for buttons */
+  color: white; /* White text for buttons */
+  border: none;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.ride-table button:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+.ride-table span {
+  color: red;
+  font-weight: bold;
+}
+
+.post-ride-btn {
+  padding: 10px 20px;
+  background-color: #4CAF50; /* Green background for the button */
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.post-ride-btn:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+/* Table row highlight on hover */
+.ride-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* General styling for the entire page */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #383434; /* Light gray background for the body */
+  color: #333; /* Dark text for the whole page */
+  margin: 0;
+  padding: 0;
+}
+
+.driver-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: rgb(240, 16, 16);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Keeping the red background */
+.profile-header {
+  text-align: center;
+  margin-bottom: 20px;
+  background-color: #d32f2f; /* Red background */
+  color: white; /* White text */
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.profile-heading {
+  font-size: 24px;
+  color: white;
+}
+
+.back-btn {
+  background-color: #4CAF50; /* Green background for the back button */
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.back-btn:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+.profile-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.profile-pic img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+}
+
+.driver-info {
+  margin-left: 20px;
+}
+
+.driver-name {
+  font-size: 20px;
+  color: #333;
+}
+
+.license-image {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+/* Notes column should have more space */
+.ride-table td:nth-child(6) {
+  width: 300px; /* Increase the width for the "Notes" column */
+  white-space: normal; /* Allow text wrapping */
+  word-wrap: break-word;
+}
+
+/* Ensure that the "Find a Ride" button is clearly visible */
+.post-ride-btn {
+  background-color: #5c6bc0; /* Slightly modified background color for better contrast */
+  color: white;
+}
+
+.post-ride-btn:hover {
+  background-color: #3f51b5; /* Darker shade on hover */
+}
+
+/*LandLord Page Css */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Dark soft background */
+  backdrop-filter: blur(2px); /* Optional: adds a soft blur effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Update your modal-box class like this */
+.modal-box {
+  background: #333;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  animation: slideFadeIn 0.5s ease-out; /* 👈 Animation added */
+}
+
+/* ============================= */
+/* ✅ OUTLET PAGE BOXED LAYOUT (Updated) */
+/* ============================= */
+.outlet-main-box {
+  background-color: #222;
+  padding: 30px;
+  margin-top: 120px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0px 8px 16px rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  margin-bottom: 50px;
+}
+
+/* ✅ All titles inside the box */
+.outlet-main-box h2,
+.outlet-main-box h3 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+}
+
+/* ✅ Paragraph texts */
+.outlet-main-box p {
+  color: white;
+  margin: 10px 0;
+}
+
+/* ✅ Forms inside the box */
+.outlet-main-box form {
+  background-color: #333;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 20px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+}
+
+/* ✅ Inputs inside the forms */
+.outlet-main-box input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background-color: #444;
+  border: 1px solid #ffcc00;
+  color: white;
+  font-size: 16px;
+}
+
+/* ✅ Buttons inside the forms */
+.outlet-main-box button {
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.outlet-main-box button:hover {
+  background-color: #e6b800;
+  transform: scale(1.05);
+}
+
+/* ✅ Stylish Menu Table */
+.outlet-main-box .menu-table {
+  width: 100%;
+  background-color: #333;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.outlet-main-box .menu-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.outlet-main-box .menu-table th,
+.outlet-main-box .menu-table td {
+  padding: 12px;
+  border: 1px solid #444;
+  color: white;
+  text-align: center;
+}
+
+.outlet-main-box .menu-table th {
+  background-color: #444;
+  color: #ffcc00;
+}
+
+.outlet-main-box .menu-table tr:hover {
+  background-color: #555;
+}
+
+/* ✅ Menu Table Buttons (Edit/Delete/View Subscribers) */
+.outlet-main-box .menu-table button {
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s, transform 0.2s;
+  min-width: 40px;
+}
+
+.outlet-main-box .menu-table button:hover {
+  background-color: #e6b800;
+  transform: scale(1.05);
+}
+
+/* ✅ Icons inside Buttons */
+.outlet-main-box .menu-table svg {
+  margin: 0;
+}
+
+/* ✅ Outlet Logo Profile Picture (Circle) */
+.outlet-logo-wrapper {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffcc00;
+  margin: 0 auto 15px;
+}
+
+.outlet-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ✅ Modal Overlay and Centered Box */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+
+/* ============================= */
+/* ✅ RENTAL PROFILE PAGE STYLES */
+/* ============================= */
+.renter-profile-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  color: white;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* ✅ Renter Profile Info Box */
+.renter-profile-box {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 50%;
+  margin-top: 30px;
+  text-align: left;
+}
+
+/* Renter Profile Picture */
+.renter-profile-box .profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.renter-profile-box .profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Renter Info Text Styling */
+.renter-profile-box p {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #ddd;
+}
+
+.renter-profile-box strong {
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+/* Buttons Section */
+.renter-profile-box .update-profile-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* Edit Profile Button */
+.renter-profile-box .edit-btn {
+  background-color: #008CBA;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.renter-profile-box .edit-btn:hover {
+  background-color: #005f87;
+  transform: scale(1.05);
+}
+
+/* Delete Profile Button */
+.renter-profile-box .delete-btn {
+  background-color: #d32f2f;
+  color: white;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.renter-profile-box .delete-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+/* Show Flats Button */
+.show-flats-button {
+  margin-top: 20px;
+}
+
+.show-flats-button button {
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.show-flats-button button:hover {
+  background-color: #e6b800;
+  transform: scale(1.05);
+}
+
+/* Flats Table */
+.flats-table-container {
+  margin-top: 20px;
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 80%;
+  margin: auto;
+}
+
+.flats-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.flats-table th, .flats-table td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #444;
+  color: white;
+}
+
+.flats-table th {
+  background-color: #444;
+  color: #ffcc00;
+}
+
+.flats-table tr:hover {
+  background-color: #555;
+}
+
+/* View Button */
+.view-btn {
+  background-color: #ffcc00;
+  color: black;
+  font-weight: bold;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.view-btn:hover {
+  background-color: #e6b800;
+}
+
+/* Flat Details Section */
+.flat-details {
+  margin-top: 20px;
+  background-color: #222;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.1);
+  width: 80%;
+  margin: auto;
+}
+
+.flat-details h4 {
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.flat-details p {
+  color: #ddd;
+}
+.menu-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.menu-table th,
+.menu-table td {
+  padding: 12px;
+  border: 1px solid #444;
+  text-align: center;
+  color: white;
+}
+.menu-table th {
+  background-color: #444;
+  color: #ffcc00;
+}
+/* ✅ Shared meal-action button style */
+.meal-action-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* ✅ Subscribe button (plus) */
+.subscribe-btn {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+
+.subscribe-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+/* ✅ Unsubscribe button (minus) */
+.unsubscribe-btn {
+  background-color: #d32f2f; /* Red */
+  color: white;
+}
+
+.unsubscribe-btn:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+/* ✅ Subscribed User Table Modal Styling */
+.subscribers-modal table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #333;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.subscribers-modal th,
+.subscribers-modal td {
+  padding: 12px;
+  border: 1px solid #444;
+  text-align: center;
+  color: white;
+}
+
+.subscribers-modal th {
+  background-color: #444;
+  color: #ffcc00;
+  font-size: 16px;
+}
+
+.subscribers-modal td img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffcc00;
+  box-shadow: 0 0 5px rgba(255, 204, 0, 0.3);
+}
+/* ============================= */
+/* ✅ TRANSPORT PAGE STYLES     */
+/* ============================= */
+.transport-page {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  color: white;
+}
+
+/* Left Sidebar */
+.transport-page .sidebar {
+  width: 30%;
+  padding: 30px 20px;
+  background-color: #2c2c2c;
+  overflow-y: auto;
+  border-right: 2px solid #ffcc00;
+}
+
+.transport-page .sidebar h2 {
+  color: #ffcc00;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.transport-page .sidebar label {
+  font-weight: bold;
+  margin-top: 15px;
+  display: block;
+  color: #f1f1f1;
+}
+
+.transport-page .sidebar input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+  background-color: #444;
+  border: 1px solid #ffcc00;
+  color: white;
+}
+
+.transport-page .sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.transport-page .sidebar .btn-find {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.transport-page .sidebar .btn-find:hover {
+  background-color: #b71c1c;
+  transform: scale(1.05);
+}
+
+.transport-page .sidebar .btn-save {
+  background-color: #ffcc00;
+  color: black;
+}
+
+.transport-page .sidebar .btn-save:hover {
+  background-color: #e6b800;
+  transform: scale(1.05);
+}
+
+.transport-page .sidebar h3 {
+  margin-top: 25px;
+  color: #ffcc00;
+  font-size: 20px;
+}
+
+/* Saved Routes List */
+.transport-page .sidebar ul {
+  list-style: disc;
+  margin-left: 20px;
+  margin-top: 10px;
+}
+
+.transport-page .sidebar li {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Map Container (Right Side) */
+.transport-page .map-container {
+  width: 70%;
+  height: 100%;
+}
+
+/* Scrollbar (optional) */
+.transport-page .sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transport-page .sidebar::-webkit-scrollbar-track {
+  background: #333;
+}
+
+.transport-page .sidebar::-webkit-scrollbar-thumb {
+  background: #ffcc00;
+  border-radius: 10px;
+}
+/* 🧭 Directions Box */
+.directions-box {
+  background-color: #333;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+}
+
+.directions-box h2 {
+  font-size: 16px;
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.directions-box ol {
+  padding-left: 20px;
+}
+
+.directions-box li {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
