@@ -21,7 +21,15 @@ const renterRoutes = require("./routes/renterRoute"); // Import renter routes// 
 const customerRoutes = require("./routes/customer");
 
 app.use(express.json());
-app.use(cors());
+app.use(express.json());
+
+app.use(cors({
+  origin: "https://student-convenience-manager.vercel.app",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
+app.options("*", cors());
 
 // ✅ Serve profile picture uploads
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
