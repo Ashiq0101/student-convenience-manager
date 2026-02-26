@@ -24,7 +24,7 @@ const LandlordPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/landlord/profile", {
+        const res = await fetch(`${API}/api/landlord/profile`, {
           headers: { Authorization: token },
         });
 
@@ -44,7 +44,7 @@ const LandlordPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/landlord/flats", {
+        const res = await fetch(`${API}/api/landlord/flats`, {
           headers: { Authorization: token },
         });
 
@@ -88,7 +88,7 @@ const LandlordPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("${API}/api/landlord/flat", {
+      const res = await fetch(`${API}/api/landlord/flat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

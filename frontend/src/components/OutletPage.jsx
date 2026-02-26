@@ -19,13 +19,13 @@ const OutletPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const profileRes = await fetch("${API}/api/profile/me", {
+        const profileRes = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
         const profileData = await profileRes.json();
         setUser(profileData);
 
-        const outletRes = await fetch("${API}/api/outlets/me", {
+        const outletRes = await fetch(`${API}/api/outlets/me`, {
           headers: { Authorization: token },
         });
         const outletData = await outletRes.json();
@@ -54,7 +54,7 @@ const OutletPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("${API}/api/outlets/update", {
+      const res = await fetch(`${API}/api/outlets/update`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify(updateInfo),
@@ -77,7 +77,7 @@ const OutletPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("${API}/api/menus/add", {
+      const res = await fetch(`${API}/api/menus/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify({ ...newItem, outletId: outlet._id }),

@@ -15,7 +15,7 @@ const CustomerPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/customer/me", {
+        const res = await fetch(`${API}/api/customer/me`, {
           headers: { Authorization: token },
         });
 
@@ -38,7 +38,7 @@ const CustomerPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("${API}/api/customer/meals", {
+      const res = await fetch(`${API}/api/customer/meals`, {
         headers: { Authorization: token },
       });
 

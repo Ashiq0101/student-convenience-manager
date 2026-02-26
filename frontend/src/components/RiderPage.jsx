@@ -18,7 +18,7 @@ const RiderPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/rider/profile", {
+        const res = await fetch(`${API}/api/rider/profile`, {
           headers: { Authorization: token },
         });
 
@@ -38,7 +38,7 @@ const RiderPage = () => {
 
   // Fetch all rides with complete_status: false
   const fetchRides = async () => {
-    const res = await fetch("${API}/api/rides/search?complete_status=false");
+    const res = await fetch(`${API}/api/rides/search?complete_status=false`);
     const data = await res.json();
     if (Array.isArray(data)) {
       setRides(data);

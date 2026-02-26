@@ -26,7 +26,7 @@ const Profile = () => {
     }
 
     try {
-      const response = await fetch("${API}/api/profile/me", {
+      const response = await fetch(`${API}/api/profile/me`, {
         method: "GET",
         headers: { Authorization: token },
       });
@@ -85,7 +85,7 @@ const Profile = () => {
     }
 
     try {
-      const response = await fetch("${API}/api/profile/update", {
+      const response = await fetch(`${API}/api/profile/update`, {
         method: "POST",
         headers: { Authorization: token },
         body: formDataToSend,
@@ -111,7 +111,7 @@ const Profile = () => {
   const handleSavePreferences = async () => {
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch("${API}/api/profile/preferences", {
+      const response = await fetch(`${API}/api/profile/preferences `, {
         method: "PUT",
         headers: {
           Authorization: token,

@@ -13,7 +13,7 @@ const ViewRequests = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/admin/requests", {
+        const res = await fetch(`${API}/api/admin/requests`, {
           headers: { Authorization: token },
         });
 
@@ -28,7 +28,7 @@ const ViewRequests = () => {
 
     const fetchUserData = async (token) => {
       try {
-        const res = await fetch("${API}/api/profile/me", {
+        const res = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
         return await res.json();

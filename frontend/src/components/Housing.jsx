@@ -25,7 +25,7 @@ const Housing = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/profile/me", {
+        const res = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
 
@@ -119,7 +119,7 @@ const Housing = () => {
     form.append("self", formData.selfFile);
 
     try {
-      const res = await fetch("${API}/api/renter/request-renter", {
+      const res = await fetch(`${API}/api/renter/request-renter`, {
         method: "POST",
         headers: { Authorization: token },
         body: form,
@@ -150,7 +150,7 @@ const Housing = () => {
     form.append("self", formData.selfFile);
 
     try {
-      const res = await fetch("${API}/api/landlord/request-landlord", {
+      const res = await fetch(`${API}/api/landlord/request-landlord`, {
         method: "POST",
         headers: { Authorization: token },
         body: form,

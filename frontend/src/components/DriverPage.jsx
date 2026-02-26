@@ -26,7 +26,7 @@ const DriverPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/driver/profile", {
+        const res = await fetch(`${API}/api/driver/profile`, {
           headers: { Authorization: token },
         });
 
@@ -78,7 +78,7 @@ const DriverPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("${API}/api/driver/ride", {
+      const res = await fetch(`${API}/api/driver/ride`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -16,7 +16,7 @@ const Notifications = () => {
       }
 
       try {
-        const response = await fetch("${API}/api/profile/me", {
+        const response = await fetch(`${API}/api/profile/me`, {
           method: "GET",
           headers: { Authorization: token },
         });

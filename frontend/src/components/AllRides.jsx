@@ -6,7 +6,7 @@ const AllRides = () => {
   useEffect(() => {
     const fetchRides = async () => {
       try {
-        const res = await fetch("${API}/api/driver/all-rides");
+        const res = await fetch(`${API}/api/driver/all-rides`);
         if (res.ok) {
           const data = await res.json();
           setRides(data);

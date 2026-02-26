@@ -20,7 +20,7 @@ const DiscussionForum = () => {
         return;
       }
       try {
-        const response = await fetch("${API}/api/profile/me", {
+        const response = await fetch(`${API}/api/profile/me`, {
           method: "GET",
           headers: { Authorization: token },
         });
@@ -39,7 +39,7 @@ const DiscussionForum = () => {
   // ✅ Fetch all posts
   const fetchPosts = async () => {
     try {
-      const response = await fetch("${API}/api/forum");
+      const response = await fetch(`${API}/api/forum`);
       const data = await response.json();
       setPosts(data);
     } catch (error) {
@@ -59,7 +59,7 @@ const DiscussionForum = () => {
     }
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch("${API}/api/forum", {
+      const response = await fetch(`${API}/api/forum`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify(newPost),

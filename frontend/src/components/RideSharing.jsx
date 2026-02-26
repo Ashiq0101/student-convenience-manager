@@ -24,7 +24,7 @@ const RideSharing = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/profile/me", {
+        const res = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
 
@@ -142,14 +142,14 @@ const RideSharing = () => {
       let res;
       if (isDriver) {
         // For Driver Request (Existing Flow)
-        res = await fetch("${API}/api/ride-sharing/request-driver", {
+        res = await fetch(`${API}/api/ride-sharing/request-driver`, {
           method: "POST",
           headers: { Authorization: token },
           body: form,
         });
       } else {
         // For Rider Request (Immediate Registration)
-        res = await fetch("${API}/api/ride-sharing/request-rider", {
+        res = await fetch(`${API}/api/ride-sharing/request-rider`, {
           method: "POST",
           headers: { Authorization: token },
           body: form,

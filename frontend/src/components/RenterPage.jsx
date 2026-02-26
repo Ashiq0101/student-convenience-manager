@@ -17,14 +17,14 @@ const RenterPage = () => {
 
       try {
         // Fetch user profile
-        const profileRes = await fetch("${API}/api/profile/me", {
+        const profileRes = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
         const profileData = await profileRes.json();
         setUser(profileData);
 
         // Fetch renter profile based on userId
-        const renterRes = await fetch("${API}/api/renter/profile/me", {
+        const renterRes = await fetch(`${API}/api/renter/profile/me`, {
           headers: { Authorization: token },
         });
         const renterData = await renterRes.json();
@@ -43,7 +43,7 @@ const RenterPage = () => {
   const showFlats = async () => {
     const token = localStorage.getItem("token");
     try {
-      const flatsRes = await fetch("${API}/api/renter/available-flats", {
+      const flatsRes = await fetch(`${API}/api/renter/available-flats`, {
         headers: { Authorization: token },
       });
       const flatsData = await flatsRes.json();

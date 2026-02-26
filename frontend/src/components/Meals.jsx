@@ -27,7 +27,7 @@ const Meals = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/profile/me", {
+        const res = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
         const data = await res.json();
@@ -126,7 +126,7 @@ const Meals = () => {
       form.append("vendorLogo", formData.vendorLogo);
 
       try {
-        const res = await fetch("${API}/api/meals/request-vendor", {
+        const res = await fetch(`${API}/api/meals/request-vendor`, {
           method: "POST",
           headers: { Authorization: token },
           body: form,
@@ -151,7 +151,7 @@ const Meals = () => {
       form.append("photo", formData.sellerPhoto);
 
       try {
-        const res = await fetch("${API}/api/meals/customer", {
+        const res = await fetch(`${API}/api/meals/customer`, {
           method: "POST",
           headers: { Authorization: token },
           body: form,

@@ -16,7 +16,7 @@ const Layout = () => {
       }
 
       try {
-        const res = await fetch("${API}/api/profile/me", {
+        const res = await fetch(`${API}/api/profile/me`, {
           headers: { Authorization: token },
         });
         const data = await res.json();

@@ -16,7 +16,7 @@ const ManageUsers = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("${API}/api/admin/users", {
+        const res = await fetch(`${API}/api/admin/users`, {
           headers: { Authorization: token },
         });
 
@@ -34,7 +34,7 @@ const ManageUsers = () => {
 
     const fetchProfileNotifications = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch("${API}/api/profile/me", {
+      const res = await fetch(`${API}/api/profile/me`, {
         headers: { Authorization: token },
       });
       const data = await res.json();
