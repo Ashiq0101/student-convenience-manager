@@ -7,7 +7,7 @@ A full-stack MERN web application designed to simplify student life by providing
 ##  Live Demo
 
 Frontend (Vercel):  
-https://your-vercel-url.vercel.app
+https://student-convenience-manager.vercel.app/
 
 Backend (Railway):  
 https://student-convenience-manager-production.up.railway.app
