@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
+import API from "../api";
 const ViewRequests = () => {
   const [requests, setRequests] = useState([]);
   const [user, setUser] = useState(null);
@@ -13,7 +13,7 @@ const ViewRequests = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/admin/requests", {
+        const res = await fetch("${API}/api/admin/requests", {
           headers: { Authorization: token },
         });
 
@@ -28,7 +28,7 @@ const ViewRequests = () => {
 
     const fetchUserData = async (token) => {
       try {
-        const res = await fetch("http://localhost:5000/api/profile/me", {
+        const res = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
         return await res.json();
@@ -43,7 +43,7 @@ const ViewRequests = () => {
   const handleApproveRequest = async (id) => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/approve-request/${id}`, {
+      const res = await fetch(`${API}/api/admin/approve-request/${id}`, {
         method: "PATCH",
         headers: {
           Authorization: token,
@@ -68,7 +68,7 @@ const ViewRequests = () => {
   const handleRejectRequest = async (id) => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/reject-request/${id}`, {
+      const res = await fetch(`${API}/api/admin/reject-request/${id}`, {
         method: "PATCH",
         headers: {
           Authorization: token,
@@ -141,12 +141,12 @@ const ViewRequests = () => {
           <p><strong>Provided Images:</strong></p>
           {requestDetails.documents.map((doc, index) => (
             <div key={index}>
-              <img src={`http://localhost:5000${doc}`} alt={`Driver's License ${index + 1}`} width="200px" />
+              <img src={`${API}${doc}`} alt={`Driver's License ${index + 1}`} width="200px" />
             </div>
           ))}
           {requestDetails.selfPicture && (
             <div>
-              <img src={`http://localhost:5000${requestDetails.selfPicture}`} alt="Self Picture" width="200px" />
+              <img src={`${API}${requestDetails.selfPicture}`} alt="Self Picture" width="200px" />
             </div>
           )}
           <button onClick={() => setRequestDetails(null)}>Close</button>

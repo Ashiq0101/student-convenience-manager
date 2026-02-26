@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaBell, FaTrash } from "react-icons/fa";
-
+import API from "../api";
 const Notifications = () => {
   const navigate = useNavigate();
   const [notifications, setNotifications] = useState([]);
@@ -16,7 +16,7 @@ const Notifications = () => {
       }
 
       try {
-        const response = await fetch("http://localhost:5000/api/profile/me", {
+        const response = await fetch("${API}/api/profile/me", {
           method: "GET",
           headers: { Authorization: token },
         });
@@ -43,7 +43,7 @@ const Notifications = () => {
     if (!token) return;
 
     try {
-      const response = await fetch(`http://localhost:5000/api/profile/notifications/${notificationId}`, {
+      const response = await fetch(`${API}/api/profile/notifications/${notificationId}`, {
         method: "DELETE",
         headers: { Authorization: token },
       });

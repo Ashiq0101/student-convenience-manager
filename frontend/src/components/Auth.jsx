@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import API from "../api";
 const Auth = () => {
   const navigate = useNavigate();
   const [authType, setAuthType] = useState(null);
@@ -28,7 +28,7 @@ const Auth = () => {
     const endpoint = authType === "signup" ? "/api/auth/signup" : "/api/auth/login";
   
     try {
-      const response = await fetch(`http://localhost:5000${endpoint}`, {
+      const response = await fetch(`${API}${endpoint}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

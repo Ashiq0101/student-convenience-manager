@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import '../global.css'; // Add this line to import global styles
-
+import API from "../api";
 const RiderPage = () => {
   const [rider, setRider] = useState(null);
   const [pickupPoint, setPickupPoint] = useState(""); // State for Pickup Point search
@@ -18,7 +18,7 @@ const RiderPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/rider/profile", {
+        const res = await fetch("${API}/api/rider/profile", {
           headers: { Authorization: token },
         });
 
@@ -38,7 +38,7 @@ const RiderPage = () => {
 
   // Fetch all rides with complete_status: false
   const fetchRides = async () => {
-    const res = await fetch("http://localhost:5000/api/rides/search?complete_status=false");
+    const res = await fetch("${API}/api/rides/search?complete_status=false");
     const data = await res.json();
     if (Array.isArray(data)) {
       setRides(data);
@@ -114,7 +114,7 @@ const RiderPage = () => {
   // Book a seat on a ride
   const handleBookSeat = async (rideId) => {
     const userName = rider.name;
-    const res = await fetch(`http://localhost:5000/api/rides/book/${rideId}`, {
+    const res = await fetch(`${API}/api/rides/book/${rideId}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -155,7 +155,7 @@ const RiderPage = () => {
       <div className="profile-box">
         <div className="profile-pic">
           <img
-            src={`http://localhost:5000${rider.selfPicture}`}
+            src={`${API}${rider.selfPicture}`}
             alt="Self"
             className="profile-image"
           />
@@ -167,7 +167,7 @@ const RiderPage = () => {
           <p><strong>Phone Number:</strong> {rider.phoneNumber}</p>
           <h3>ID Card</h3>
           <img
-            src={`http://localhost:5000${rider.idCardPicture}`}
+            src={`${API}${rider.idCardPicture}`}
             alt="ID Card"
             className="license-image"
           />

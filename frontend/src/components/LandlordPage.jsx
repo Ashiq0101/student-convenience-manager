@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaTrash, FaInfoCircle } from "react-icons/fa";
-
+import API from "../api";
 const LandlordPage = () => {
   const [landlord, setLandlord] = useState(null);
   const [flats, setFlats] = useState([]);
@@ -24,7 +24,7 @@ const LandlordPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/landlord/profile", {
+        const res = await fetch("${API}/api/landlord/profile", {
           headers: { Authorization: token },
         });
 
@@ -44,7 +44,7 @@ const LandlordPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/landlord/flats", {
+        const res = await fetch("${API}/api/landlord/flats", {
           headers: { Authorization: token },
         });
 
@@ -88,7 +88,7 @@ const LandlordPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("http://localhost:5000/api/landlord/flat", {
+      const res = await fetch("${API}/api/landlord/flat", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -125,7 +125,7 @@ const LandlordPage = () => {
 
     if (window.confirm("Are you sure you want to delete this flat?")) {
       try {
-        const res = await fetch(`http://localhost:5000/api/landlord/flat/${flatId}`, {
+        const res = await fetch(`${API}/api/landlord/flat/${flatId}`, {
           method: "DELETE",
           headers: {
             Authorization: token,
@@ -163,7 +163,7 @@ const LandlordPage = () => {
       <div className="profile-box">
         <div className="profile-pic">
           <img
-            src={`http://localhost:5000${landlord.profilePicture}`}
+            src={`${API}${landlord.profilePicture}`}
             alt="Profile"
             className="profile-image"
           />

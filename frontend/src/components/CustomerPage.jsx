@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaPlus, FaMinus } from "react-icons/fa";
-
+import API from "../api";
 const CustomerPage = () => {
   const [customer, setCustomer] = useState(null);
   const [allMeals, setAllMeals] = useState([]);
@@ -15,7 +15,7 @@ const CustomerPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/customer/me", {
+        const res = await fetch("${API}/api/customer/me", {
           headers: { Authorization: token },
         });
 
@@ -38,7 +38,7 @@ const CustomerPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("http://localhost:5000/api/customer/meals", {
+      const res = await fetch("${API}/api/customer/meals", {
         headers: { Authorization: token },
       });
 
@@ -64,7 +64,7 @@ const CustomerPage = () => {
   const handleSubscribe = async (mealId) => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/customer/subscribe/${mealId}`, {
+      const res = await fetch(`${API}/api/customer/subscribe/${mealId}`, {
         method: "POST",
         headers: { Authorization: token },
       });
@@ -84,7 +84,7 @@ const CustomerPage = () => {
   const handleUnsubscribe = async (mealId) => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/customer/unsubscribe/${mealId}`, {
+      const res = await fetch(`${API}/api/customer/unsubscribe/${mealId}`, {
         method: "POST",
         headers: { Authorization: token },
       });
@@ -109,7 +109,7 @@ const CustomerPage = () => {
           <>
             <div className="profile-pic">
               <img
-                src={`http://localhost:5000${customer.photo}`}
+                src={`${API}${customer.photo}`}
                 alt="Customer"
                 className="profile-image"
               />

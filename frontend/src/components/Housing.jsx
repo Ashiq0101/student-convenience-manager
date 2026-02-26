@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaBell, FaHotel, FaHome } from "react-icons/fa";
-
+import API from "../api";
 const Housing = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -25,7 +25,7 @@ const Housing = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/profile/me", {
+        const res = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
 
@@ -37,7 +37,7 @@ const Housing = () => {
         }
 
         const landlordRes = await fetch(
-          `http://localhost:5000/api/landlord/check-landlord-request/${data._id}`,
+          `${API}/api/landlord/check-landlord-request/${data._id}`,
           { headers: { Authorization: token } }
         );
 
@@ -49,7 +49,7 @@ const Housing = () => {
         }
 
         const renterRes = await fetch(
-          `http://localhost:5000/api/renter/check-renter/${data._id}`,
+          `${API}/api/renter/check-renter/${data._id}`,
           { headers: { Authorization: token } }
         );
 
@@ -119,7 +119,7 @@ const Housing = () => {
     form.append("self", formData.selfFile);
 
     try {
-      const res = await fetch("http://localhost:5000/api/renter/request-renter", {
+      const res = await fetch("${API}/api/renter/request-renter", {
         method: "POST",
         headers: { Authorization: token },
         body: form,
@@ -150,7 +150,7 @@ const Housing = () => {
     form.append("self", formData.selfFile);
 
     try {
-      const res = await fetch("http://localhost:5000/api/landlord/request-landlord", {
+      const res = await fetch("${API}/api/landlord/request-landlord", {
         method: "POST",
         headers: { Authorization: token },
         body: form,

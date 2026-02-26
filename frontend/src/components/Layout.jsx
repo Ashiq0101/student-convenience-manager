@@ -1,7 +1,7 @@
 import { Outlet, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { FaUser, FaBell, FaUtensils, FaHome, FaStore, FaShoppingBag } from "react-icons/fa";
-
+import API from "../api";
 const Layout = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -16,7 +16,7 @@ const Layout = () => {
       }
 
       try {
-        const res = await fetch("http://localhost:5000/api/profile/me", {
+        const res = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
         const data = await res.json();

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
-
+import API from "../api";
 const DriverPage = () => {
   const [driver, setDriver] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -26,7 +26,7 @@ const DriverPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/driver/profile", {
+        const res = await fetch("${API}/api/driver/profile", {
           headers: { Authorization: token },
         });
 
@@ -78,7 +78,7 @@ const DriverPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("http://localhost:5000/api/driver/ride", {
+      const res = await fetch("${API}/api/driver/ride", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -117,7 +117,7 @@ const DriverPage = () => {
   const submitFeedback = async () => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/driver/feedback/${driver._id}`, {
+      const res = await fetch(`${API}/api/driver/feedback/${driver._id}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -158,7 +158,7 @@ const DriverPage = () => {
       <div className="profile-box">
         <div className="profile-pic">
           <img
-            src={`http://localhost:5000${driver.selfPicture}`}
+            src={`${API}${driver.selfPicture}`}
             alt="Self Picture"
             className="profile-image"
           />
@@ -170,7 +170,7 @@ const DriverPage = () => {
           <p><strong>Phone Number:</strong> {driver.phoneNumber}</p>
           <h3>License</h3>
           <img
-            src={`http://localhost:5000${driver.licensePicture}`}
+            src={`${API}${driver.licensePicture}`}
             alt="License"
             className="license-image"
           />

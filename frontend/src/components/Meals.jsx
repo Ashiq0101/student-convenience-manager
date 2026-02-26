@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaBell, FaUtensils, FaHome, FaStore, FaShoppingBag } from "react-icons/fa";
-
+import API from "../api";
 const Meals = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -27,7 +27,7 @@ const Meals = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/profile/me", {
+        const res = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
         const data = await res.json();
@@ -56,7 +56,7 @@ const Meals = () => {
     if (!token) return navigate("/auth");
 
     try {
-      const res = await fetch(`http://localhost:5000/api/meals/check-vendor/${user._id}`, {
+      const res = await fetch(`${API}/api/meals/check-vendor/${user._id}`, {
         headers: { Authorization: token },
       });
 
@@ -86,7 +86,7 @@ const Meals = () => {
     if (!token) return navigate("/auth");
 
     try {
-      const res = await fetch(`http://localhost:5000/api/meals/check-customer/${user._id}`, {
+      const res = await fetch(`${API}/api/meals/check-customer/${user._id}`, {
         headers: { Authorization: token },
       });
 
@@ -126,7 +126,7 @@ const Meals = () => {
       form.append("vendorLogo", formData.vendorLogo);
 
       try {
-        const res = await fetch("http://localhost:5000/api/meals/request-vendor", {
+        const res = await fetch("${API}/api/meals/request-vendor", {
           method: "POST",
           headers: { Authorization: token },
           body: form,
@@ -151,7 +151,7 @@ const Meals = () => {
       form.append("photo", formData.sellerPhoto);
 
       try {
-        const res = await fetch("http://localhost:5000/api/meals/customer", {
+        const res = await fetch("${API}/api/meals/customer", {
           method: "POST",
           headers: { Authorization: token },
           body: form,

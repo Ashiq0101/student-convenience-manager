@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaEdit, FaTrash, FaPlus, FaUsers } from "react-icons/fa";
-
+import API from "../api";
 const OutletPage = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -19,13 +19,13 @@ const OutletPage = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const profileRes = await fetch("http://localhost:5000/api/profile/me", {
+        const profileRes = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
         const profileData = await profileRes.json();
         setUser(profileData);
 
-        const outletRes = await fetch("http://localhost:5000/api/outlets/me", {
+        const outletRes = await fetch("${API}/api/outlets/me", {
           headers: { Authorization: token },
         });
         const outletData = await outletRes.json();
@@ -35,7 +35,7 @@ const OutletPage = () => {
           foodPriceRange: outletData.foodPriceRange || "",
         });
 
-        const menuRes = await fetch(`http://localhost:5000/api/menus/${outletData._id}`, {
+        const menuRes = await fetch(`${API}/api/menus/${outletData._id}`, {
           headers: { Authorization: token },
         });
         const menuData = await menuRes.json();
@@ -54,7 +54,7 @@ const OutletPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("http://localhost:5000/api/outlets/update", {
+      const res = await fetch("${API}/api/outlets/update", {
         method: "PATCH",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify(updateInfo),
@@ -77,14 +77,14 @@ const OutletPage = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch("http://localhost:5000/api/menus/add", {
+      const res = await fetch("${API}/api/menus/add", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify({ ...newItem, outletId: outlet._id }),
       });
 
       if (res.ok) {
-        const menuRes = await fetch(`http://localhost:5000/api/menus/${outlet._id}`, {
+        const menuRes = await fetch(`${API}/api/menus/${outlet._id}`, {
           headers: { Authorization: token },
         });
         const menuData = await menuRes.json();
@@ -104,7 +104,7 @@ const OutletPage = () => {
     if (!window.confirm("Are you sure you want to delete this item?")) return;
 
     try {
-      await fetch(`http://localhost:5000/api/menus/delete/${id}`, {
+      await fetch(`${API}/api/menus/delete/${id}`, {
         method: "DELETE",
         headers: { Authorization: token },
       });
@@ -119,7 +119,7 @@ const OutletPage = () => {
   const handleViewSubscribers = async (itemId) => {
     const token = localStorage.getItem("token");
     try {
-      const res = await fetch(`http://localhost:5000/api/outlets/subscribers/${itemId}`, {
+      const res = await fetch(`${API}/api/outlets/subscribers/${itemId}`, {
         headers: { Authorization: token },
       });
       const data = await res.json();
@@ -139,7 +139,7 @@ const OutletPage = () => {
           {outlet && (
             <div className="outlet-profile-box">
               <div className="outlet-logo-wrapper">
-                <img src={`http://localhost:5000${outlet.logoImage}`} alt="Logo" className="outlet-logo-image" />
+                <img src={`${API}${outlet.logoImage}`} alt="Logo" className="outlet-logo-image" />
               </div>
               <h3 className="outlet-name">{outlet.vendorName}</h3>
               <p className="outlet-contact">📞 {outlet.vendorPhoneNumber}</p>
@@ -237,7 +237,7 @@ const OutletPage = () => {
                     <tbody>
                       {subscriberDetails.map((sub, index) => (
                         <tr key={index}>
-                          <td><img src={`http://localhost:5000${sub.photo}`} alt="" /></td>
+                          <td><img src={`${API}${sub.photo}`} alt="" /></td>
                           <td>{sub.name}</td>
                           <td>{sub.phoneNumber}</td>
                         </tr>

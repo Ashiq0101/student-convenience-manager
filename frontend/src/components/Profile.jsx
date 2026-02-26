@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaHotel, FaCar, FaHome, FaUtensils, FaBell } from "react-icons/fa";
-
+import API from "../api";
 const Profile = () => {
   const [user, setUser] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -26,7 +26,7 @@ const Profile = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/profile/me", {
+      const response = await fetch("${API}/api/profile/me", {
         method: "GET",
         headers: { Authorization: token },
       });
@@ -85,7 +85,7 @@ const Profile = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/profile/update", {
+      const response = await fetch("${API}/api/profile/update", {
         method: "POST",
         headers: { Authorization: token },
         body: formDataToSend,
@@ -111,7 +111,7 @@ const Profile = () => {
   const handleSavePreferences = async () => {
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch("http://localhost:5000/api/profile/preferences", {
+      const response = await fetch("${API}/api/profile/preferences", {
         method: "PUT",
         headers: {
           Authorization: token,
@@ -162,7 +162,7 @@ const Profile = () => {
 
       <div className="profile-content">
         <img
-          src={user.profilePic ? `http://localhost:5000${user.profilePic}` : `https://ui-avatars.com/api/?name=${user.name}&background=random`}
+          src={user.profilePic ? `${API}${user.profilePic}` : `https://ui-avatars.com/api/?name=${user.name}&background=random`}
           alt="Profile"
           className="profile-pic"
         />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { FaUser, FaBell } from "react-icons/fa";
-
+import API from "../api";
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
   const [selectedUser, setSelectedUser] = useState(null);
@@ -16,7 +16,7 @@ const ManageUsers = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/admin/users", {
+        const res = await fetch("${API}/api/admin/users", {
           headers: { Authorization: token },
         });
 
@@ -34,7 +34,7 @@ const ManageUsers = () => {
 
     const fetchProfileNotifications = async () => {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/api/profile/me", {
+      const res = await fetch("${API}/api/profile/me", {
         headers: { Authorization: token },
       });
       const data = await res.json();
@@ -50,7 +50,7 @@ const ManageUsers = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/delete-user/${user._id}`, {
+      const res = await fetch(`${API}/api/admin/delete-user/${user._id}`, {
         method: "DELETE",
         headers: { Authorization: token },
       });
@@ -70,7 +70,7 @@ const ManageUsers = () => {
     const token = localStorage.getItem("token");
 
     try {
-      const res = await fetch(`http://localhost:5000/api/admin/user/${user._id}/history`, {
+      const res = await fetch(`${API}/api/admin/user/${user._id}/history`, {
         headers: { Authorization: token },
       });
 
@@ -139,7 +139,7 @@ const ManageUsers = () => {
                   <img
                     src={
                       user.profilePic
-                        ? `http://localhost:5000${user.profilePic}`
+                        ? `${API}${user.profilePic}`
                         : `https://ui-avatars.com/api/?name=${user.name}`
                     }
                     alt="Profile"

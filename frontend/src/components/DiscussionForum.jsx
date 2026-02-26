@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaBell, FaEdit, FaTrash, FaComment } from "react-icons/fa";
-
+import API from "../api";
 const DiscussionForum = () => {
   const [unseenNotifications, setUnseenNotifications] = useState(0);
   const [posts, setPosts] = useState([]);
@@ -20,7 +20,7 @@ const DiscussionForum = () => {
         return;
       }
       try {
-        const response = await fetch("http://localhost:5000/api/profile/me", {
+        const response = await fetch("${API}/api/profile/me", {
           method: "GET",
           headers: { Authorization: token },
         });
@@ -39,7 +39,7 @@ const DiscussionForum = () => {
   // ✅ Fetch all posts
   const fetchPosts = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/forum");
+      const response = await fetch("${API}/api/forum");
       const data = await response.json();
       setPosts(data);
     } catch (error) {
@@ -59,7 +59,7 @@ const DiscussionForum = () => {
     }
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch("http://localhost:5000/api/forum", {
+      const response = await fetch("${API}/api/forum", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify(newPost),
@@ -79,7 +79,7 @@ const DiscussionForum = () => {
   const handleDeletePost = async (postId) => {
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(`http://localhost:5000/api/forum/${postId}`, {
+      const response = await fetch(`${API}/api/forum/${postId}`, {
         method: "DELETE",
         headers: { Authorization: token },
       });
@@ -105,7 +105,7 @@ const DiscussionForum = () => {
     }
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(`http://localhost:5000/api/forum/${editingPost._id}`, {
+      const response = await fetch(`${API}/api/forum/${editingPost._id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify({ title: editingPost.title, content: editingPost.content }),
@@ -126,7 +126,7 @@ const DiscussionForum = () => {
     if (!commentText[postId]) return;
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(`http://localhost:5000/api/forum/${postId}/comments`, {
+      const response = await fetch(`${API}/api/forum/${postId}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: token },
         body: JSON.stringify({ text: commentText[postId] }),
@@ -146,7 +146,7 @@ const DiscussionForum = () => {
   const handleDeleteComment = async (postId, commentId) => {
     const token = localStorage.getItem("token");
     try {
-      const response = await fetch(`http://localhost:5000/api/forum/${postId}/comments/${commentId}`, {
+      const response = await fetch(`${API}/api/forum/${postId}/comments/${commentId}`, {
         method: "DELETE",
         headers: { Authorization: token },
       });
@@ -201,7 +201,7 @@ const DiscussionForum = () => {
             <div key={post._id} className="post-item">
               <div className="post-header">
                 <div className="post-user-info">
-                  <img className="post-profile-pic" src={post.userProfilePic ? `http://localhost:5000${post.userProfilePic}` : `https://ui-avatars.com/api/?name=${post.userName}&background=random`} alt="User" />
+                  <img className="post-profile-pic" src={post.userProfilePic ? `${API}${post.userProfilePic}` : `https://ui-avatars.com/api/?name=${post.userName}&background=random`} alt="User" />
                   <span className="post-username">{post.userName}</span>
                 </div>
                 {currentUser?._id === post.user && (

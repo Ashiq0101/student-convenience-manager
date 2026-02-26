@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-
+import API from "../api";
 const AllRides = () => {
   const [rides, setRides] = useState([]);
 
   useEffect(() => {
     const fetchRides = async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/driver/all-rides");
+        const res = await fetch("${API}/api/driver/all-rides");
         if (res.ok) {
           const data = await res.json();
           setRides(data);

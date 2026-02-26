@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaUser, FaBell, FaHotel, FaCar, FaHome, FaUtensils, FaPlus, FaSearch } from "react-icons/fa";
-
+import API from "../api";
 const RideSharing = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -24,7 +24,7 @@ const RideSharing = () => {
       if (!token) return navigate("/auth");
 
       try {
-        const res = await fetch("http://localhost:5000/api/profile/me", {
+        const res = await fetch("${API}/api/profile/me", {
           headers: { Authorization: token },
         });
 
@@ -41,7 +41,7 @@ const RideSharing = () => {
         }
 
         // Check if the user already has a request (driver request)
-        const requestRes = await fetch(`http://localhost:5000/api/ride-sharing/check-request/${data._id}`, {
+        const requestRes = await fetch(`${API}/api/ride-sharing/check-request/${data._id}`, {
           headers: { Authorization: token },
         });
 
@@ -88,7 +88,7 @@ const RideSharing = () => {
     if (!token) return navigate("/auth");
 
     try {
-      const res = await fetch(`http://localhost:5000/api/ride-sharing/check-rider/${user._id}`, {
+      const res = await fetch(`${API}/api/ride-sharing/check-rider/${user._id}`, {
         headers: { Authorization: token },
       });
 
@@ -142,14 +142,14 @@ const RideSharing = () => {
       let res;
       if (isDriver) {
         // For Driver Request (Existing Flow)
-        res = await fetch("http://localhost:5000/api/ride-sharing/request-driver", {
+        res = await fetch("${API}/api/ride-sharing/request-driver", {
           method: "POST",
           headers: { Authorization: token },
           body: form,
         });
       } else {
         // For Rider Request (Immediate Registration)
-        res = await fetch("http://localhost:5000/api/ride-sharing/request-rider", {
+        res = await fetch("${API}/api/ride-sharing/request-rider", {
           method: "POST",
           headers: { Authorization: token },
           body: form,
@@ -163,7 +163,7 @@ const RideSharing = () => {
   
         // After successful submission, re-fetch the request status for drivers
         if (isDriver) {
-          const requestRes = await fetch(`http://localhost:5000/api/ride-sharing/check-request/${user._id}`, {
+          const requestRes = await fetch(`${API}/api/ride-sharing/check-request/${user._id}`, {
             headers: { Authorization: token },
           });
           if (requestRes.ok) {
